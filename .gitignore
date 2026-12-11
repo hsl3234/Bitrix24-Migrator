@@ -1,0 +1,19 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Logs, PIDs, temporary downloads (if temp dir is ever placed locally)
+*.log
+*.pid
+*.sql
+*.dump
+/tmp/
+/var/
+/vendor/
+
+# IDE & OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

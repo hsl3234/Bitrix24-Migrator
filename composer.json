@@ -1,0 +1,17 @@
+{
+    "name": "hsl3234/bitrix24-migrator",
+    "description": "High-performance resumable CLI migrator from Bitrix24 Cloud (REST API) to Bitrix24 On-Premise / Box (PHP D7 + MySQL)",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.1",
+        "ext-curl": "*",
+        "ext-json": "*",
+        "ext-mbstring": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "B24Migrator\\": "src/"
+        }
+    }
+}
