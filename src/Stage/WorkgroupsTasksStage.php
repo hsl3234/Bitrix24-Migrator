@@ -185,7 +185,7 @@ final class WorkgroupsTasksStage implements StageInterface
         ];
 
         $batchNum = 0;
-        foreach ($context->cloud->iterateByIdCursor('tasks.task.list', $params, $afterId, 'id', 'tasks') as $batch) {
+        foreach ($context->cloud->iterateByIdCursor('tasks.task.list', $params, $afterId, 'ID', 'tasks') as $batch) {
             $batchNum++;
             $items = $batch['items'];
             $cloudTaskIds = array_map(static fn($t) => (int)($t['id'] ?? $t['ID'] ?? 0), $items);
