@@ -115,10 +115,6 @@ final class Bootstrap
         $em->addEventHandler('main', 'OnBeforeMailSend', static function (): bool {
             return false;
         });
-
-        $em->addEventHandler('im', 'OnBeforeMessageNotifyAdd', static function (): bool {
-            return false;
-        });
     }
 
     /**

@@ -302,11 +302,17 @@ final class WorkgroupsTasksStage implements StageInterface
                     continue;
                 }
 
-                $boxTaskId = (int)$taskApi->Add($fields, [
-                    'USER_ID' => 1,
-                    'CHECK_RIGHTS_ON_FILES' => false,
-                    'CLONE_DISK_FILE_ATTACHMENT' => false,
-                ]);
+                try {
+                    $boxTaskId = (int)$taskApi->Add($fields, [
+                        'USER_ID' => 1,
+                        'CHECK_RIGHTS_ON_FILES' => false,
+                        'CLONE_DISK_FILE_ATTACHMENT' => false,
+                    ]);
+                } catch (\Throwable $e) {
+                    $context->repo->logError($this->getName(), 'task', $cloudId, $e->getMessage(), ['title' => $title]);
+                    $stats['errors']++;
+                    continue;
+                }
 
                 if ($boxTaskId <= 0) {
                     $errs = $taskApi->GetErrors();
